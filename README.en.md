@@ -5,7 +5,8 @@
 Let a white chicken wander across your Windows desktop, or invite a duck to splash around in a pond that appears at its feet. StardewAnimalPet is an unofficial Stardew Valley fan project. It runs offline without a game installation.
 
 <p align="center">
-  <img src="preview/StardewAnimal.gif" width="720" alt="Two actions shown side by side for the demo. A white chicken reacts to clicks and lays an egg while a duck swims and dives.">
+  <img src="preview/interactions.png" width="880" alt="A white chicken reacts to clicks, eats, lays an egg, naps and chases a ball. A duck splashes into a pond, swims and dives."><br>
+  <a href="preview/StardewAnimal.gif">Watch the chicken and duck in action</a> · <a href="preview/pond.gif">See the pond up close</a>
 </p>
 
 **v1.3** · 27 pet variants · 13 baby forms · 25 collectibles · One pet on your desktop at a time

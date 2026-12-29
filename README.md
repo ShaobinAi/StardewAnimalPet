@@ -5,7 +5,8 @@
 让一只白鸡在窗口边散步，或叫来一只鸭子，看它在桌面上变出一汪小池塘。StardewAnimalPet 是一款非官方的《星露谷物语》Windows 桌宠，支持离线运行，无需安装游戏。
 
 <p align="center">
-  <img src="preview/StardewAnimal.gif" width="720" alt="白鸡被摸头、觅食和下蛋，鸭子跳进池塘潜水。演示将两只伙伴的动作并排展示。">
+  <img src="preview/interactions.png" width="880" alt="白鸡被摸头、觅食、下蛋、打盹和追球，鸭子入水、游泳和潜水。"><br>
+  <a href="preview/StardewAnimal.gif">看白鸡互动与鸭子游泳</a> · <a href="preview/pond.gif">看池塘特写</a>
 </p>
 
 **v1.3**　·　27 种伙伴外观　·　13 种幼年形态　·　25 种收集品　·　一次陪伴一只
