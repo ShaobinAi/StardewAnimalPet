@@ -23,11 +23,17 @@ namespace StardewAnimal
             using(var bmp=new Bitmap(Board.W,Board.H))
             using(var g=Graphics.FromImage(bmp))
             {
-                Check(!p.English&&p.Name=="白鸡","Chinese default");
+                b.Hit("lang-zh");
+                Check(!p.English&&p.Name=="白鸡","Chinese header");
+                Check(b.NoticeText=="StardewAnimal 为非官方同人作品，本软件原创代码版权归开发者所有，《星露谷物语》（Stardew Valley）及其相关游戏素材的版权归 ConcernedApe 及相应权利人所有。","approved notice");
+                b.Draw(g,true);
+                Check(b.Buttons.Count==1&&b.At(b.Buttons[0].Center)=="close","notice has only a dismiss action");
                 b.Hit("tab4");b.Draw(g);
                 b.Key="lang-zh";b.Navigate(1,0,false);
                 Check(b.Key=="lang-en"&&!b.Hit(b.Key)&&b.Page==4,"keyboard language change");
                 Check(p.Name=="White Chicken"&&p.Status=="Resting","English header");
+                Check(b.NoticeText.Contains("unofficial fan project")&&b.NoticeText.Contains("ConcernedApe")&&
+                      b.NoticeText.Contains("Stardew Valley")&&b.NoticeText.All(c=>c<128),"English notice");
                 p.Data.Nick="小米";
                 b.Hit("lang-zh");Check(p.Name=="小米","keep nickname in Chinese");
                 b.Hit("lang-en");Check(p.Name=="小米","keep nickname in English");
@@ -60,6 +66,14 @@ namespace StardewAnimal
                     b.Hit("tab3");
                     for(int i=0;i<3;i++){b.Sheet=i;b.Draw(g);}
                     b.Hit("tab4");b.Draw(g);
+                    foreach(string above in new[]{"through","auto"})
+                    {
+                        b.Key=above;b.Navigate(0,1,false);
+                        Check(b.Key=="startup","keyboard access to startup from "+above);
+                        b.Navigate(0,-1,false);
+                        Check(b.Key=="through"||b.Key=="auto","navigate back from startup");
+                    }
+                    b.Key="";
                     foreach(var t in b.Buttons)
                         Check(b.At(t.Center)==t.Id&&(t.Bounds.Bottom<423||t.Id=="hide"||t.Id=="quit"),"language menu target "+t.Id);
                 }
@@ -69,8 +83,11 @@ namespace StardewAnimal
         static void LegacyRoster()
         {
             var dir=Path.GetFullPath("tests/tmp/profile-"+Guid.NewGuid().ToString("N"));
+            Check(new Journal(dir).Load().Language=="en","first launch starts in English");
             Directory.CreateDirectory(dir);
             var file=Path.Combine(dir,"pet.json");
+            File.WriteAllText(file+".bak","{\"Language\":\"zh\"}");
+            Check(new Journal(dir).Load().Language=="zh","backup alone preserves Chinese");
             var old=Enumerable.Range(0,29).Select(i=>new Diary{Nick="Pet"+i,Bond=40+i,Count=10*i}).ToArray();
             var json=new JavaScriptSerializer();
             for(int i=0;i<29;i++)

@@ -85,6 +85,8 @@ namespace StardewAnimal
         public Journal(string folder){path=Path.Combine(folder,"pet.json");}
         public Settings Load()
         {
+            // Only a first launch starts in English. Older saves without Language used Chinese.
+            if(!File.Exists(path)&&!File.Exists(path+".bak"))return new Settings{Language="en"};
             foreach(string file in new[]{path,path+".bak"})
             {
                 if(!File.Exists(file))continue;

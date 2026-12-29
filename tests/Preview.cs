@@ -36,6 +36,14 @@ namespace StardewAnimal
         {
             var pet=NewPet(0);
             using(var board=new Board(art,pet))
+            using(var notice=new Bitmap(Board.W,Board.NoticeHeight))
+            using(var g=Graphics.FromImage(notice))
+            {
+                board.Draw(g,true);notice.Save("preview/notice.png",ImageFormat.Png);
+                board.Hit("lang-en");board.Draw(g,true);notice.Save("preview/notice-en.png",ImageFormat.Png);
+                board.Hit("lang-zh");
+            }
+            using(var board=new Board(art,pet))
             using(var bmp=new Bitmap(Board.W,Board.H))
             using(var g=Graphics.FromImage(bmp))
             {

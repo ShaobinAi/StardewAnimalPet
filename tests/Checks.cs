@@ -20,7 +20,7 @@ namespace StardewAnimal
                 if(args.Length>0&&args[0]=="--window"){Windows.Setup();WindowChecks();}
                 else using(var art=new Art())
                 {
-                    Behavior(art);PondAndMenu(art);Water(art);Saves();Languages(art);LegacyRoster();
+                    Behavior(art);PondAndMenu(art);Water(art);Saves();Languages(art);LegacyRoster();StartupChecks();
                     Scenes(art);Demo(art);PondDemo(art);
                 }
                 Console.WriteLine("PASS - {0} checks",count);

@@ -1,0 +1,16 @@
+StardewAnimal
+
+StardewAnimal 为非官方同人作品，本软件原创代码版权归开发者所有，
+《星露谷物语》（Stardew Valley）及其相关游戏素材的版权归
+ConcernedApe 及相应权利人所有。
+
+动物、表情、图标、场景图块和音效来自《星露谷物语》。
+ValleyText 字体的字形源自游戏字体图集。预览图和动画中也使用了这些素材。
+
+StardewAnimal is an unofficial fan project. The developer holds the
+copyright to the original code. Stardew Valley and its game assets
+belong to ConcernedApe and the respective rights holders.
+
+Animal sprites, emotes, icons, scenery tiles and sound effects come
+from Stardew Valley. ValleyText uses glyphs derived from the game's
+font atlases. The previews and animations also use these assets.

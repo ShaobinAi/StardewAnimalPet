@@ -12,7 +12,9 @@ namespace StardewAnimal
         Font editFont;
         readonly Action<string> run;
         string down="";
-        bool opening;
+        bool opening,notice;
+        public bool ShowingNotice {get{return notice&&Visible;}}
+        protected override bool ShowWithoutActivation {get{return notice;}}
         float scale;
         public MenuWindow(Board board,Life p,Action<string> run)
         {
@@ -27,10 +29,10 @@ namespace StardewAnimal
             editor.LostFocus+=delegate{if(editor.Visible)SaveName();};
             Controls.Add(editor);
         }
-        public static Rectangle Fit(Rectangle work,Point foot,int z,float preferred,out float factor)
+        public static Rectangle Fit(Rectangle work,Point foot,int z,float preferred,out float factor,int height=Board.H)
         {
-            factor=Math.Min(preferred,Math.Min((work.Width-8f)/Board.W,(work.Height-8f)/Board.H));
-            int w=(int)(Board.W*factor),h=(int)(Board.H*factor);
+            factor=Math.Min(preferred,Math.Min((work.Width-8f)/Board.W,(work.Height-8f)/height));
+            int w=(int)(Board.W*factor),h=(int)(height*factor);
             int gap=18*z+12;
             int x=foot.X+gap+w<=work.Right?foot.X+gap:foot.X-gap-w;
             int y=foot.Y-h/2-z*9;
@@ -42,20 +44,31 @@ namespace StardewAnimal
             return new Rectangle(Settings.Clamp(x,work.Left+3,work.Right-w-3),
                 Settings.Clamp(y,work.Top+3,work.Bottom-h-3),w,h);
         }
-        public void Open()
+        public void Open(bool startup=false)
         {
             opening=true;
+            notice=startup;
+            AccessibleName=notice?board.NoticeTitle:Text;
+            AccessibleDescription=notice?board.NoticeText:null;
             Point at=new Point((int)p.X,(int)p.Y);
-            Bounds=Fit(p.Work,at,p.Z,Windows.Scale(at),out scale);
+            Bounds=Fit(p.Work,at,p.Z,Windows.Scale(at),out scale,notice?Board.NoticeHeight:Board.H);
             board.Hover=board.Key=down="";
             board.Page=0;
-            Show(); Activate(); Invalidate();Update();
+            Show();
+            if(!notice)Activate();
+            Invalidate();Update();
             opening=false;
         }
         protected override void OnDeactivate(EventArgs e)
         {
             base.OnDeactivate(e);
             if(!opening&&!Disposing)Hide();
+        }
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            // Alt+F4 dismisses this panel. The pet needs the same window again.
+            if(e.CloseReason==CloseReason.UserClosing){e.Cancel=true;Hide();}
+            base.OnFormClosing(e);
         }
         public void Rename()
         {
@@ -81,7 +94,7 @@ namespace StardewAnimal
         protected override void OnPaint(PaintEventArgs e)
         {
             e.Graphics.ScaleTransform(scale,scale);
-            board.Draw(e.Graphics);
+            board.Draw(e.Graphics,notice);
         }
         string FindAt(Point pt){return board.At(new Point((int)(pt.X/scale),(int)(pt.Y/scale)));}
         protected override void OnMouseMove(MouseEventArgs e)
@@ -111,6 +124,11 @@ namespace StardewAnimal
         }
         protected override bool ProcessCmdKey(ref Message msg,Keys key)
         {
+            if(notice)
+            {
+                if(key==Keys.Enter||key==Keys.Space||key==Keys.Escape){Hide();return true;}
+                return base.ProcessCmdKey(ref msg,key);
+            }
             if(editor.Visible)
             {
                 if(key==Keys.Enter){SaveName();return true;}

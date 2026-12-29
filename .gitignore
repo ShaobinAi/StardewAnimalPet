@@ -1,12 +1,18 @@
 # Per-user progress, backup and temporary saves
 /save/
+pet.json
+pet.json.bak
+pet.json.tmp
+*.lnk
 
 # Build products and test profiles
 /dist/
-/StardewAnimal.exe
-/tests/Checks.exe
 /tests/tmp/
+*.exe
+*.zip
+*.zip.sha256
 *.pdb
+*.log
 bin/
 obj/
 
@@ -14,7 +20,15 @@ obj/
 /.work/
 /.gdignore
 .vs/
+.vscode/
+.idea/
+.env
+.env.*
+*.pfx
+*.p12
+*.key
 *.user
 *.suo
 Thumbs.db
 Desktop.ini
+.DS_Store

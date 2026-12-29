@@ -19,9 +19,17 @@ namespace StardewAnimal
 
     sealed class Board : IDisposable
     {
-        public const int W=432,H=476;
+        public const int W=432,H=476,NoticeHeight=248;
+        static readonly Phrase[] noticeLines={
+            new Phrase("StardewAnimal 为非官方同人作品，","StardewAnimal is an unofficial fan project"),
+            new Phrase("本软件原创代码版权归开发者所有，","whose developer owns the copyright to its"),
+            new Phrase("《星露谷物语》（Stardew Valley）","original code, while ConcernedApe and the"),
+            new Phrase("及其相关游戏素材的版权归 ","respective rights holders own the copyright"),
+            new Phrase("ConcernedApe 及相应权利人所有。","to Stardew Valley and its game assets.")
+        };
         public int Page,Group,Sheet;
         public bool Through,SaveFailed;
+        public StartupState Startup;
         public string Hover="",Key="";
         public readonly List<Target> Buttons=new List<Target>();
         readonly Life p;
@@ -328,36 +336,51 @@ namespace StardewAnimal
         void Options()
         {
             // Show both language names in their own script in either locale.
-            Text(p.Local("语言","Language"),23,186,85,30,17,Ink,true);
-            Button("lang-zh","简体中文",110,186,148,30,!p.English,16);
-            Button("lang-en","English",263,186,148,30,p.English,16);
-            Text(p.Local("大小","Size"),23,219,85,30,17,Ink,true);
+            const int first=185,step=29,h=27;
+            int y=first;
+            Text(p.Local("语言","Language"),23,y,85,h,17,Ink,true);
+            Button("lang-zh","简体中文",110,y,148,h,!p.English,16);
+            Button("lang-en","English",263,y,148,h,p.English,16);
+            y+=step;
+            Text(p.Local("大小","Size"),23,y,85,h,17,Ink,true);
             for(int i=0;i<sizesList.Length;i++)
-                Button("zoom"+sizesList[i],sizesList[i]+"x",110+i*61,219,56,30,p.Z==sizesList[i],16);
-            Text(p.Local("动作速度","Speed"),23,252,85,30,17,Ink,true);
+                Button("zoom"+sizesList[i],sizesList[i]+"x",110+i*61,y,56,h,p.Z==sizesList[i],16);
+            y+=step;
+            Text(p.Local("动作速度","Speed"),23,y,85,h,17,Ink,true);
             for(int i=0;i<Settings.Speeds.Length;i++)
             {
                 int speed=Settings.Speeds[i];
-                Button("speed"+speed,speed+"%",110+102*i,252,97,30,p.S.SpeedPercent==speed,16);
+                Button("speed"+speed,speed+"%",110+102*i,y,97,h,p.S.SpeedPercent==speed,16);
             }
-            Text(p.Local("散步范围","Roaming"),23,285,85,30,17,Ink,true);
-            for(int i=0;i<3;i++)Button("range"+i,p.Local(ranges[i]),110+102*i,285,97,30,p.S.Range==i,16);
-            Text(p.Local("休息提醒","Breaks"),23,318,85,30,17,Ink,true);
+            y+=step;
+            Text(p.Local("散步范围","Roaming"),23,y,85,h,17,Ink,true);
+            for(int i=0;i<3;i++)Button("range"+i,p.Local(ranges[i]),110+102*i,y,97,h,p.S.Range==i,16);
+            y+=step;
+            Text(p.Local("休息提醒","Breaks"),23,y,85,h,17,Ink,true);
             for(int i=0;i<3;i++)Button("timer"+minutes[i],i==0?p.Local("关闭","Off"):minutes[i]+p.Local(" 分钟"," min"),
-                110+102*i,318,97,30,p.S.BreakMinutes==minutes[i],16);
-            Fill(0xc78741,23,350,386,2);Fill(0xffedb3,23,352,386,1);
-            Toggle("top",p.Local("置顶显示","Always on top"),p.S.Top,21,355);
-            Toggle("sound",p.Local("动物声音","Animal sounds"),p.S.Sound,219,355);
-            Toggle("through",p.Local("鼠标穿透","Click-through"),Through,21,388);
-            Toggle("auto",p.Local("全屏隐藏","Hide in full screen"),p.S.AutoHide,219,388);
+                110+102*i,y,97,h,p.S.BreakMinutes==minutes[i],16);
+            Fill(0xc78741,23,330,386,2);Fill(0xffedb3,23,332,386,1);
+            Toggle("top",p.Local("置顶显示","Always on top"),p.S.Top,21,334);
+            Toggle("sound",p.Local("动物声音","Animal sounds"),p.S.Sound,219,334);
+            Toggle("through",p.Local("鼠标穿透","Click-through"),Through,21,363);
+            Toggle("auto",p.Local("全屏隐藏","Hide in full screen"),p.S.AutoHide,219,363);
+            Toggle("startup",p.Local("开机自启动","Start with Windows"),Startup==StartupState.On,21,392,390);
+            string scope=Startup==StartupState.OtherCopy?p.Local("指向其他副本","Another copy"):p.Local("仅当前用户","Current user only");
+            Text(scope,211,392,136,24,14,Rust);
         }
-        void Toggle(string id,string text,bool on,int x,int y)
+        void Toggle(string id,string text,bool on,int x,int y,int width=192)
         {
-            Button(id,"",x,y,192,30);
-            Text(text,x+10,y,123,27,16,Ink,true);
-            Slab(x+136,y+5,44,18,on?0x4c7128:0xaa6a38);
-            Slab(x+138,y+7,40,14,on?0x9bc450:0xd69654);
-            Slab(x+(on?160:139),y+7,17,14,0xfff1c5);
+            Button(id,"",x,y,width,27);
+            Text(text,x+10,y,Math.Min(width-69,176),24,16,Ink,true);
+            int track=x+width-56;
+            if(id=="startup"&&(Startup==StartupState.Conflict||Startup==StartupState.Unavailable))
+            {
+                Text(p.Local("不可用","N/A"),track-4,y,52,24,15,Rust);
+                return;
+            }
+            Slab(track,y+4,44,17,on?0x4c7128:0xaa6a38);
+            Slab(track+2,y+6,40,13,on?0x9bc450:0xd69654);
+            Slab(track+(on?24:3),y+6,17,13,0xfff1c5);
         }
         string Foot()
         {
@@ -367,6 +390,13 @@ namespace StardewAnimal
             if(Page==4&&(Hover.StartsWith("lang-")||Key.StartsWith("lang-")))
                 return p.Local("切换语言后立即生效","Language changes instantly");
             if(p.ToastTime>0)return p.Toast;
+            if(Page==4&&(Hover=="startup"||Key=="startup"))
+            {
+                if(Startup==StartupState.Conflict)return p.Local("存在同名快捷方式，已保留","Shortcut name already in use");
+                if(Startup==StartupState.Unavailable)return p.Local("无法读取启动项","Can't read startup shortcut");
+                if(Startup==StartupState.OtherCopy)return p.Local("开启后改用当前程序启动","Use this copy at sign-in");
+                return p.Local("登录 Windows 时自动打开","Launch when you sign in");
+            }
             if(Hover=="rename")return p.Local("点名字可以改名","Click the name to rename");
             if(Page==1)return p.Local("点头像就能换伙伴","Choose an animal to switch pets");
             if(Page==2)return p.Local("离线模拟天气","Weather is simulated offline");
@@ -376,10 +406,25 @@ namespace StardewAnimal
             if(p.Drop>=0)return p.Local("点地上的"+Breed.Items[p.Drop].Zh+"收进篮子","Click to collect "+Breed.Items[p.Drop].En);
             return p.Local("轻点摸头，拖动搬家","Click to pet, drag to move");
         }
-        public void Draw(Graphics graphics)
+        public string NoticeTitle {get{return p.Local("版权声明","Copyright Notice");}}
+        public string NoticeText {get{return String.Join(p.English?" ":"",noticeLines.Select(line=>p.Local(line)));}}
+        void DrawNotice()
+        {
+            var hen=Breed.All[0];
+            art.Sprite(g,hen,hen.Art,4,false,68,50,2);
+            art.Sprite(g,hen,hen.Art,4,true,W-68,50,2);
+            Text(NoticeTitle,93,14,W-186,42,24);
+            Fill(0xc88242,23,59,W-46,2);Fill(0xfff2bc,23,61,W-46,2);
+            for(int i=0;i<noticeLines.Length;i++)
+                Text(p.Local(noticeLines[i]),21,71+23*i,W-42,23,p.English?17:18,Ink,false,!p.English);
+            Button("close",p.Local("知道了","OK"),(W-132)/2,196,132,35,true,18);
+        }
+        public void Draw(Graphics graphics,bool notice=false)
         {
             g=graphics;Buttons.Clear(); Art.Pixels(g);g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
-            Fill(0x542a1c,0,0,W,H);Wood(0,0,W,H,0xffdf9a);
+            int height=notice?NoticeHeight:H;
+            Fill(0x542a1c,0,0,W,height);Wood(0,0,W,height,0xffdf9a);
+            if(notice){DrawNotice();return;}
             Landscape();
             for(int i=0;i<tabs.Length;i++)Button("tab"+i,p.Local(tabs[i]),21+i*79,145,74,37,Page==i,p.English?16:18);
             switch(Page)
@@ -423,6 +468,8 @@ namespace StardewAnimal
                 int x=t.Center.X-from.X,y=t.Center.Y-from.Y;
                 int along=x*dx+y*dy,off=Math.Abs(x*dy-y*dx);
                 if(along<5)continue;
+                // A full-width row can be reached from either column above it.
+                if(dy!=0)off=Math.Max(0,off-t.Bounds.Width/2);
                 // A wide language button should navigate to its neighbor before
                 // a narrow button that happens to be closer in the next row.
                 double score=along+off*2+(dy==0&&off!=0?H:0);

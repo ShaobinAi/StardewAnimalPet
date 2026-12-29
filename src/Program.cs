@@ -12,8 +12,8 @@ using Timer=System.Windows.Forms.Timer;
 
 [assembly: AssemblyTitle("StardewAnimal")]
 [assembly: AssemblyDescription("StardewAnimal · Desktop Pets")]
-[assembly: AssemblyVersion("1.3.0.0")]
-[assembly: AssemblyFileVersion("1.3.0.0")]
+[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyFileVersion("1.4.0.0")]
 [assembly: ComVisible(false)]
 
 namespace StardewAnimal
@@ -39,7 +39,8 @@ namespace StardewAnimal
                 string folder=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"save");
                 try
                 {
-                    using(var app=new PetApp(folder,wake,true))Application.Run(app);
+                    var startup=Environment.GetFolderPath(Environment.SpecialFolder.Startup,Environment.SpecialFolderOption.DoNotVerify);
+                    using(var app=new PetApp(folder,wake,true,startup))Application.Run(app);
                 }
                 catch(Exception ex)
                 {
@@ -61,19 +62,22 @@ namespace StardewAnimal
         readonly Art art=new Art();
         readonly Stage stage;
         readonly Journal journal;
+        readonly StartupShortcut startup;
         internal readonly NotifyIcon Tray;
         readonly Icon icon;
         readonly ContextMenuStrip trayMenu;
         readonly EventWaitHandle wake;
         readonly Timer ticker=new Timer();
         readonly Stopwatch clock=Stopwatch.StartNew();
+        readonly double noticeUntil;
         readonly Dictionary<string,SoundPlayer> players=new Dictionary<string,SoundPlayer>();
         Point pressed,offset;
         bool holding,hidden,blocked,disposed;
         double then,nextScreen,nextSave,nextMenu,overrideUntil;
-        public PetApp(string folder,EventWaitHandle wake,bool withTray)
+        public PetApp(string folder,EventWaitHandle wake,bool withTray,string startupFolder)
         {
             this.wake=wake;
+            startup=new StartupShortcut(startupFolder,Application.ExecutablePath);
             journal=new Journal(folder);
             var settings=journal.Load();
             var screen=settings.Placed?Screen.FromPoint(new Point(settings.X,settings.Y)):Screen.PrimaryScreen;
@@ -118,6 +122,8 @@ namespace StardewAnimal
             nextSave=10;
             overrideUntil=8;
             Display();
+            Menu.Open(startup:true);
+            noticeUntil=clock.Elapsed.TotalSeconds+15;
             ticker.Interval=32;ticker.Tick+=Update;
             then=clock.Elapsed.TotalSeconds;ticker.Start();
         }
@@ -210,13 +216,13 @@ namespace StardewAnimal
             if(sc.WorkingArea!=Pet.Work&&!Pet.Dragging)
             {
                 Pet.Stop();Pet.SetWork(sc.WorkingArea);Pet.ClampPosition();Pet.Anchor();
-                if(Menu.Visible)Menu.Open();
+                if(Menu.Visible)Menu.Open(Menu.ShowingNotice);
             }
-            bool full=Pet.S.AutoHide&&now>overrideUntil&&!Menu.Visible&&!holding&&Windows.FullScreen(sc.Bounds);
+            bool full=Pet.S.AutoHide&&now>overrideUntil&&(!Menu.Visible||Menu.ShowingNotice)&&!holding&&Windows.FullScreen(sc.Bounds);
             if(full!=blocked)
             {
                 blocked=full;
-                if(full){PetWindow.Hide();Back.Hide();}
+                if(full){Menu.Hide();PetWindow.Hide();Back.Hide();}
                 else Display();
             }
             if(Tray!=null)Tray.Text=TrayText;
@@ -226,6 +232,7 @@ namespace StardewAnimal
             double now=clock.Elapsed.TotalSeconds,dt=Math.Min(.2,now-then);
             then=now;
             if(wake!=null&&wake.WaitOne(0)){Restore(false);Menu.Open();}
+            if(Menu.ShowingNotice&&now>=noticeUntil)Menu.Hide();
             if(now>=nextSave)Save();
             if(!hidden&&now>=nextScreen)Screens(now);
             if(hidden||blocked){ticker.Interval=300;return;}
@@ -241,7 +248,7 @@ namespace StardewAnimal
         {
             if(e.Button==MouseButtons.Right)
             {
-                if(Menu.Visible)Menu.Hide();else Menu.Open();
+                if(Menu.Visible&&!Menu.ShowingNotice)Menu.Hide();else Menu.Open();
                 return;
             }
             if(e.Button!=MouseButtons.Left)return;
@@ -276,11 +283,29 @@ namespace StardewAnimal
             else if(pet)Pet.Tap();
             Display();
         }
+        void ChangeStartup()
+        {
+            bool enable=Panel.Startup!=StartupState.On;
+            Panel.Startup=startup.SetEnabled(enable);
+            if(Panel.Startup==StartupState.Conflict)
+                Pet.Message("存在同名快捷方式，已保留","Shortcut name already in use",4);
+            else if(Panel.Startup!=(enable?StartupState.On:StartupState.Off))
+                Pet.Message("无法修改自启动，请检查权限","Can't change startup settings",4);
+            else if(enable)
+                Pet.Message("已开启开机自启动","Start with Windows is on",2);
+            else
+                Pet.Message("已关闭开机自启动","Start with Windows is off",2);
+            Menu.Invalidate();
+            Display();
+        }
         public void Command(string id)
         {
             if(id=="quit"){ExitThread();return;}
             if(id=="hide"){HidePet();return;}
+            if(id=="close"){Menu.Hide();return;}
             if(id=="rename"){Menu.Rename();return;}
+            if(id=="tab4")Panel.Startup=startup.Read();
+            if(id=="startup"){ChangeStartup();return;}
             bool wasEnglish=Pet.English;
             bool close=Panel.Hit(id);
             if(Pet.English!=wasEnglish)UpdateTray();
