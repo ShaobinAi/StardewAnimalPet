@@ -1,0 +1,20 @@
+# Per-user progress, backup and temporary saves
+/save/
+
+# Build products and test profiles
+/dist/
+/StardewAnimal.exe
+/tests/Checks.exe
+/tests/tmp/
+*.pdb
+bin/
+obj/
+
+# Local workspace and editor files
+/.work/
+/.gdignore
+.vs/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
