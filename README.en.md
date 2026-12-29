@@ -5,8 +5,7 @@
 **Windows · v1.4.0**　Let a white chicken wander across your desktop, brush a rabbit or watch a duck dive into a pond that appears at its feet. StardewAnimal is an unofficial Stardew Valley desktop pet. It runs offline without a game installation.
 
 <p align="center">
-  <img src="preview/interactions.png" width="880" alt="A white chicken reacts to clicks, eats, lays an egg, naps and chases a ball. A duck splashes into a pond, swims and dives."><br>
-  <a href="preview/StardewAnimal.gif">Watch the chicken and duck in action</a> · <a href="preview/pond.gif">See the pond up close</a>
+  <img src="docs/images/interactions.png" width="880" alt="A white chicken reacts to clicks, eats, lays an egg, naps and chases a ball. A duck splashes into a pond, swims and dives.">
 </p>
 
 ## Download for Windows
@@ -19,14 +18,14 @@ This repository is private. Sign in to a GitHub account with access. On the rele
 
 Extract the entire ZIP to a folder you can write to and double-click `StardewAnimal.exe`. The app requires Windows and .NET Framework 4.x. No installer is needed. The included `NOTICE.txt` contains credits in English and Chinese.
 
-An adult white chicken appears near the bottom right of your main screen on first launch. Each time you start the app, a [copyright notice](preview/notice-en.png) appears beside the pet. Click **OK**, let it close after 15 seconds or right-click the animal to open the menu directly.
+An adult white chicken appears near the bottom right of your main screen on first launch. Each time you start the app, a [copyright notice](docs/images/notice-en.png) appears beside the pet. Click **OK**, let it close after 15 seconds or right-click the animal to open the menu directly.
 
 **New installs start in English.** Right-click your pet and choose **Options → Language → 简体中文** to switch to Chinese. To switch back, open **设置** (the rightmost tab) and choose **English** in the first row. Menus, tray commands and hints change immediately. Existing saves keep their language. Older saves without a language setting open in Chinese.
 
 <p align="center">
-  <img src="preview/menu4-en.png" width="32%" alt="Options with Language at the top and Start with Windows at the bottom">
-  <img src="preview/menu0-en.png" width="32%" alt="Actions including Feed, Throw Ball and Lay an Egg">
-  <img src="preview/menu1-en.png" width="32%" alt="Pets tab showing chickens, a duck, a rabbit and a dinosaur in the Coop">
+  <img src="docs/images/menu4-en.png" width="32%" alt="Options with Language at the top and Start with Windows at the bottom">
+  <img src="docs/images/menu0-en.png" width="32%" alt="Actions including Feed, Throw Ball and Lay an Egg">
+  <img src="docs/images/menu1-en.png" width="32%" alt="Pets tab showing chickens, a duck, a rabbit and a dinosaur in the Coop">
 </p>
 
 ## Getting to know your pet
@@ -36,13 +35,13 @@ An adult white chicken appears near the bottom right of your main screen on firs
 - **Collect your first gift.** Choose a cat under **Pets → Cats**, then select **Actions → Find a Gift**. Click the item to pick it up or wait 10 seconds for automatic pickup.
 - **Move or rename a pet.** Drag it to a new spot or another monitor to set its home. Click its name at the top left of the menu and press Enter to save a nickname. Save an empty name to restore the default.
 
-![The 27 adult variants in the Coop, Barn, Cats, Dogs and Other groups](preview/animals.png)
+![The 27 adult variants in the Coop, Barn, Cats, Dogs and Other groups](docs/images/animals.png)
 
 One pet appears on your desktop at a time. Each keeps its own nickname, friendship, fullness and energy. For the 13 pets with a baby form, choose **Set to Baby** on the Pets tab. Babies start producing items once they grow up after 3–10 local calendar days. You can also choose **Set to Adult**.
 
 ## Basket guide
 
-Your pets share a [basket](preview/menu3-en.png) with **25 collectibles**. They produce items on their own, or you can use the **Actions** tab. Each drop costs 5 fullness. Feed your pet first if fullness falls below 18. A rare drop replaces the usual item for that turn.
+Your pets share a [basket](docs/images/menu3-en.png) with **25 collectibles**. They produce items on their own, or you can use the **Actions** tab. Each drop costs 5 fullness. Feed your pet first if fullness falls below 18. A rare drop replaces the usual item for that turn.
 
 | Pet | Action | Usual item | Rare drop at 35+ friendship |
 | --- | --- | --- | --- |
@@ -75,9 +74,9 @@ Check friendship at the bottom of the Pets tab. Each pet starts at 20. Hand-feed
 | Goal | What to do |
 | --- | --- |
 | Launch at sign-in | Turn on **Options → Start with Windows**. This option is off by default and applies only to the current Windows user. |
-| Adjust size and roaming | In [Options](preview/menu4-en.png), choose 3× to 7× scaling. Stay put, roam nearby or use the current monitor's work area. |
+| Adjust size and roaming | In [Options](docs/images/menu4-en.png), choose 3× to 7× scaling. Stay put, roam nearby or use the current monitor's work area. |
 | Slow down the action | Choose 50%, 75% (default) or 100% speed. Pickup and break reminders still follow real time. |
-| Change the weather | Pick Sunny, Wind, Rain, Snow or Storm under [Weather](preview/menu2-en.png). Auto simulates weather in three-hour blocks using the local date and time, without location access. |
+| Change the weather | Pick Sunny, Wind, Rain, Snow or Storm under [Weather](docs/images/menu2-en.png). Auto simulates weather in three-hour blocks using the local date and time, without location access. |
 | Work without interruptions | Toggle always-on-top, animal sounds, click-through or hiding during full-screen apps. Set breaks for 25 or 45 minutes. Click-through lasts for the current session. |
 | Use the keyboard | Navigate with the arrow keys, Tab or Shift+Tab. Press Enter or Space to select and Esc to close the menu. |
 
@@ -95,24 +94,26 @@ The app migrates older pet records automatically. If a retired purple cat or dog
 
 ## Build and test
 
-[Download the v1.4.0 source ZIP](https://github.com/ShaobinAi/StardewAnimalPet/raw/refs/heads/main/dist/StardewAnimal-Win-v1.4.0-source.zip) for the build files and both guides. It omits `dist/`. Both ZIPs and their SHA-256 checksums are in [dist/](https://github.com/ShaobinAi/StardewAnimalPet/tree/main/dist). Each successful [Windows build](https://github.com/ShaobinAi/StardewAnimalPet/actions/workflows/windows.yml) also provides its own portable ZIP under **Artifacts**.
+[Download the v1.4.0 source ZIP](https://github.com/ShaobinAi/StardewAnimalPet/archive/refs/tags/v1.4.0.zip) for the [application code](src/), [tests](tests/) and [README images](docs/images/). To run the pet, use the [Windows portable ZIP](#download-for-windows).
 
-Use Windows, PowerShell and .NET Framework 4.x. Exit any copy running from this folder. Open PowerShell in the directory containing [build.ps1](build.ps1), then run these commands to compile and start the app.
+On Windows with .NET Framework 4.x, open PowerShell in the folder containing [build.ps1](build.ps1). You can run this check directly from a clean checkout or an extracted source archive.
 
 ~~~powershell
-.\build.ps1
-.\StardewAnimal.exe
+.\build.ps1 -CheckSource
 ~~~
 
-The script calls the system `csc.exe` compiler to build the [C# Windows Forms source](src/). It embeds the images, sounds, icon and font from [assets/](assets/) in the executable. No NuGet downloads are required.
+This compiles the application and test code and checks save recovery, language preferences, migration of older pet records and startup shortcuts. [GitHub Actions](.github/workflows/windows.yml) runs the same checks and verifies the tracked files and README images. Tests use isolated saves and a simulated Startup folder under `tests/tmp/`.
+
+**Full builds require local assets.** Place the images, icon, sound effects and font in `assets/` at the project root. The script uses the system `csc.exe` compiler to embed them in the executable. Exit any copy running from this folder before building.
 
 | Command | Result |
 | --- | --- |
-| `.\build.ps1 -Test` | Check behavior, languages, saves and startup shortcuts, then regenerate the screenshots and animations in [preview/](preview/). |
-| `.\build.ps1 -WindowTest` | Briefly open windows on an interactive Windows desktop to test clicks, dragging, language changes and tray recovery. |
-| `.\build.ps1 -Test -Package` | After the checks pass, create `dist/StardewAnimal-Win-v1.4.0.zip` and its `.zip.sha256` checksum file. |
+| `.\build.ps1` | Build `StardewAnimal.exe`. |
+| `.\build.ps1 -Test` | Run the full suite and generate screenshots and animations locally in `preview/`. |
+| `.\build.ps1 -WindowTest` | Test clicks, dragging, language changes and tray recovery on an interactive Windows desktop. |
+| `.\build.ps1 -Test -Package` | After the tests pass, write the portable ZIP and SHA-256 checksum to the local `dist/` folder. |
 
-The [tests](tests/) use isolated saves and a test Startup folder under `tests/tmp/`. The [Windows build workflow](.github/workflows/windows.yml) runs automated checks, verifies both files inside the portable ZIP and uploads the ZIP. Git tracks versioned packages and checksums and excludes personal saves, shortcuts and standalone executables.
+Source archives exclude `assets/`, `dist/`, `preview/` and personal saves in `save/`. The portable ZIP and checksum are available from [GitHub Releases](https://github.com/ShaobinAi/StardewAnimalPet/releases/tag/v1.4.0).
 
 ## Credits and assets
 

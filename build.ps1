@@ -1,22 +1,42 @@
 # Windows PowerShell 5.1 or PowerShell 7 on Windows, with .NET Framework 4.x.
+# .\build.ps1 -CheckSource   Compile and run core tests without local assets.
 # .\build.ps1                 Build the portable executable.
 # .\build.ps1 -Test -Package  Run checks, refresh previews and create a ZIP.
 # .\build.ps1 -WindowTest     Run the interactive desktop tests.
-param([switch]$Test,[switch]$Package,[switch]$WindowTest)
+[CmdletBinding(DefaultParameterSetName='Local')]
+param(
+    [Parameter(ParameterSetName='Local')][switch]$Test,
+    [Parameter(ParameterSetName='Local')][switch]$Package,
+    [Parameter(ParameterSetName='Local')][switch]$WindowTest,
+    [Parameter(Mandatory=$true,ParameterSetName='Source')][switch]$CheckSource
+)
 $ErrorActionPreference='Stop'
 Push-Location -LiteralPath $PSScriptRoot
 try {
     $compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
     if(!(Test-Path -LiteralPath $compiler)){$compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe'}
     if(!(Test-Path -LiteralPath $compiler)){throw 'The .NET Framework 4.x C# compiler was not found.'}
-    $options=@('/nologo','/codepage:65001','/optimize+','/warn:4','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Web.Extensions.dll','/win32icon:assets\StardewAnimal.ico')
+    $options=@('/nologo','/codepage:65001','/optimize+','/warn:4','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Web.Extensions.dll')
     $files=@(Get-ChildItem -LiteralPath src -Filter '*.cs' | ForEach-Object FullName)
-    $res=@(Get-ChildItem -LiteralPath assets -File | Where-Object { $_.Extension -in '.png','.wav','.ico','.ttf' } | ForEach-Object {"/resource:$($_.FullName),$($_.Name)"})
-    if ($Test -or $WindowTest) {
-        [void][IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot 'preview'))
+    $res=@()
+    if (!$CheckSource) {
+        if (!(Test-Path -LiteralPath 'assets\StardewAnimal.ico' -PathType Leaf)) {
+            throw 'A full build needs the local assets folder. Run .\build.ps1 -CheckSource for a source checkout.'
+        }
+        $options+='/win32icon:assets\StardewAnimal.ico'
+        $res=@(Get-ChildItem -LiteralPath assets -File | Where-Object { $_.Extension -in '.png','.wav','.ico','.ttf' } | ForEach-Object {"/resource:$($_.FullName),$($_.Name)"})
+    }
+    if ($CheckSource -or $Test -or $WindowTest) {
+        $target=if($CheckSource){'tests\SourceChecks.exe'}else{'tests\Checks.exe'}
         $testFiles=@(Get-ChildItem -LiteralPath tests -Filter '*.cs' | ForEach-Object FullName)
-        & $compiler @options @res /target:exe /main:StardewAnimal.Tests /out:tests\Checks.exe @files @testFiles
+        & $compiler @options @res /target:exe /main:StardewAnimal.Tests "/out:$target" @files @testFiles
         if($LASTEXITCODE -ne 0){throw 'Could not compile tests'}
+        if ($CheckSource) {
+            & .\tests\SourceChecks.exe --core
+            if($LASTEXITCODE -ne 0){throw 'Source checks failed'}
+            return
+        }
+        [void][IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot 'preview'))
         if ($Test){
             & .\tests\Checks.exe
             if($LASTEXITCODE -ne 0){throw 'Checks failed'}

@@ -1,3 +1,16 @@
+# Keep original assets, generated previews and packages local.
+/assets/
+/preview/
+/dist/
+*.png
+*.gif
+*.ico
+*.ttf
+*.wav
+*.ogg
+*.mp3
+!docs/images/*.png
+
 # Per-user progress, backup and temporary saves
 /save/
 pet.json
@@ -8,17 +21,15 @@ pet.json.tmp
 # Build products and test profiles
 /tests/tmp/
 *.exe
+*.dll
 *.zip
-*.zip.sha256
+*.sha256
+*.7z
+*.rar
 *.pdb
 *.log
 bin/
 obj/
-
-# Keep only versioned release archives and their checksums in dist.
-/dist/*
-!/dist/StardewAnimal-Win-v*.zip
-!/dist/StardewAnimal-Win-v*.zip.sha256
 
 # Local workspace and editor files
 /.work/
