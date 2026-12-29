@@ -1,0 +1,38 @@
+# Per-user progress, backup and temporary saves
+/save/
+pet.json
+pet.json.bak
+pet.json.tmp
+*.lnk
+
+# Build products and test profiles
+/tests/tmp/
+*.exe
+*.zip
+*.zip.sha256
+*.pdb
+*.log
+bin/
+obj/
+
+# Keep only versioned release archives and their checksums in dist.
+/dist/*
+!/dist/StardewAnimal-Win-v*.zip
+!/dist/StardewAnimal-Win-v*.zip.sha256
+
+# Local workspace and editor files
+/.work/
+/.gdignore
+.vs/
+.vscode/
+.idea/
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+.DS_Store

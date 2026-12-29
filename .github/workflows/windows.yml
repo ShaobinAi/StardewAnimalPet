@@ -1,0 +1,47 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Keep root files and build inputs. Only the ZIP built in this run belongs in dist.
+          sparse-checkout: |
+            assets
+            src
+            tests
+      - name: Test and package
+        shell: pwsh
+        run: .\build.ps1 -Test -Package
+      - name: Verify portable ZIP
+        shell: pwsh
+        run: |
+          $zip = Get-Item -Path 'dist/StardewAnimal-Win-v*.zip'
+          $target = Join-Path $env:RUNNER_TEMP 'portable'
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath $target
+          $files = Get-ChildItem -LiteralPath $target -Force
+          if ($files.Count -ne 2) { throw 'Unexpected ZIP contents' }
+          foreach ($name in 'StardewAnimal.exe', 'NOTICE.txt') {
+            $copy = Join-Path $target $name
+            if ((Get-FileHash -LiteralPath $copy).Hash -ne (Get-FileHash -LiteralPath $name).Hash) {
+              throw "ZIP verification failed for $name"
+            }
+          }
+      - name: Save portable ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/StardewAnimal-Win-v*.zip
+          archive: false
+          if-no-files-found: error
