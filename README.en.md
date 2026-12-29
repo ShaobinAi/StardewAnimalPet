@@ -1,6 +1,6 @@
 # StardewAnimalPet
 
-[简体中文](README.md) · **English**　｜　[Quick start](#quick-start) · [Basket guide](#basket-guide) · [Saves and updates](#saves-and-updates) · [Build and test](#build-and-test)
+[简体中文](README.md) · **English**　｜　[Download for Windows](#download-for-windows) · [Quick start](#quick-start) · [Basket guide](#basket-guide) · [Saves and updates](#saves-and-updates) · [Build and test](#build-and-test)
 
 **Windows · v1.4.0**　Let a white chicken wander across your desktop, brush a rabbit or watch a duck dive into a pond that appears at its feet. StardewAnimal is an unofficial Stardew Valley desktop pet. It runs offline without a game installation.
 
@@ -9,18 +9,19 @@
   <a href="preview/StardewAnimal.gif">Watch the chicken and duck in action</a> · <a href="preview/pond.gif">See the pond up close</a>
 </p>
 
+## Download for Windows
+
+**[Download StardewAnimal v1.4.0 · Windows portable ZIP (about 990 KiB)](https://github.com/ShaobinAi/StardewAnimalPet/releases/download/v1.4.0/StardewAnimal-Win-v1.4.0.zip)** · [Release notes](https://github.com/ShaobinAi/StardewAnimalPet/releases/tag/v1.4.0) · [SHA-256](https://github.com/ShaobinAi/StardewAnimalPet/releases/download/v1.4.0/StardewAnimal-Win-v1.4.0.zip.sha256)
+
+This repository is private. Sign in to a GitHub account with access. On the release page, choose `StardewAnimal-Win-v1.4.0.zip` under **Assets**. GitHub also lists **Source code** archives for developers.
+
 ## Quick start
 
-**New installs start in English.** Right-click your pet and choose **Options → Language → 简体中文** to switch to Chinese. To switch back, open **设置** (the rightmost tab) and choose **English** in the first row. Menus, tray commands and hints change immediately. Existing saves keep their language. Older saves without a language setting open in Chinese.
-
-| What you have | How to start |
-| --- | --- |
-| [Download the Windows portable ZIP](https://github.com/ShaobinAi/StardewAnimalPet/raw/refs/heads/main/dist/StardewAnimal-Win-v1.4.0.zip) | Extract the entire ZIP to a folder you can write to. Double-click `StardewAnimal.exe`. The other file, `NOTICE.txt`, contains credits in English and Chinese. |
-| [Download the v1.4.0 source ZIP](https://github.com/ShaobinAi/StardewAnimalPet/raw/refs/heads/main/dist/StardewAnimal-Win-v1.4.0-source.zip) | Open the folder containing `build.ps1` and follow [Build and test](#build-and-test) to compile the app. |
-
-Both ZIPs and their SHA-256 checksums are in [dist/](https://github.com/ShaobinAi/StardewAnimalPet/tree/main/dist). The source ZIP includes the build files and both guides, leaving out the archives in `dist/`. Each successful [Windows build](https://github.com/ShaobinAi/StardewAnimalPet/actions/workflows/windows.yml) also provides its own portable ZIP under **Artifacts**.
+Extract the entire ZIP to a folder you can write to and double-click `StardewAnimal.exe`. The app requires Windows and .NET Framework 4.x. No installer is needed. The included `NOTICE.txt` contains credits in English and Chinese.
 
 An adult white chicken appears near the bottom right of your main screen on first launch. Each time you start the app, a [copyright notice](preview/notice-en.png) appears beside the pet. Click **OK**, let it close after 15 seconds or right-click the animal to open the menu directly.
+
+**New installs start in English.** Right-click your pet and choose **Options → Language → 简体中文** to switch to Chinese. To switch back, open **设置** (the rightmost tab) and choose **English** in the first row. Menus, tray commands and hints change immediately. Existing saves keep their language. Older saves without a language setting open in Chinese.
 
 <p align="center">
   <img src="preview/menu4-en.png" width="32%" alt="Options with Language at the top and Start with Windows at the bottom">
@@ -93,6 +94,8 @@ Check friendship at the bottom of the Pets tab. Each pet starts at 20. Hand-feed
 The app migrates older pet records automatically. If a retired purple cat or dog was selected, it switches to the orange cat or yellow dog and uses that animal's own record. Desktop progress stays separate from Stardew Valley saves.
 
 ## Build and test
+
+[Download the v1.4.0 source ZIP](https://github.com/ShaobinAi/StardewAnimalPet/raw/refs/heads/main/dist/StardewAnimal-Win-v1.4.0-source.zip) for the build files and both guides. It omits `dist/`. Both ZIPs and their SHA-256 checksums are in [dist/](https://github.com/ShaobinAi/StardewAnimalPet/tree/main/dist). Each successful [Windows build](https://github.com/ShaobinAi/StardewAnimalPet/actions/workflows/windows.yml) also provides its own portable ZIP under **Artifacts**.
 
 Use Windows, PowerShell and .NET Framework 4.x. Exit any copy running from this folder. Open PowerShell in the directory containing [build.ps1](build.ps1), then run these commands to compile and start the app.
 

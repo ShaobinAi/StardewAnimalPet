@@ -1,6 +1,6 @@
 # StardewAnimalPet · 星露谷桌宠
 
-**简体中文** · [English](README.en.md)　｜　[开始使用](#开始使用) · [篮子图鉴](#篮子图鉴) · [存档与更新](#存档与更新) · [构建与测试](#构建与测试)
+**简体中文** · [English](README.en.md)　｜　[下载 Windows 版](#下载-windows-版) · [开始使用](#开始使用) · [篮子图鉴](#篮子图鉴) · [存档与更新](#存档与更新) · [构建与测试](#构建与测试)
 
 **Windows · v1.4.0**　让白鸡在桌面散步，给兔子梳毛，或看鸭子在脚边的小池塘里潜水。StardewAnimal 是一款非官方的《星露谷物语》桌宠，离线运行，无需安装游戏。
 
@@ -9,18 +9,19 @@
   <a href="preview/StardewAnimal.gif">看白鸡互动与鸭子游泳</a> · <a href="preview/pond.gif">看池塘特写</a>
 </p>
 
+## 下载 Windows 版
+
+**[下载 StardewAnimal v1.4.0 完整便携包（ZIP，约 990 KiB）](https://github.com/ShaobinAi/StardewAnimalPet/releases/download/v1.4.0/StardewAnimal-Win-v1.4.0.zip)** · [版本说明](https://github.com/ShaobinAi/StardewAnimalPet/releases/tag/v1.4.0) · [SHA-256 校验文件](https://github.com/ShaobinAi/StardewAnimalPet/releases/download/v1.4.0/StardewAnimal-Win-v1.4.0.zip.sha256)
+
+仓库目前为私有，请先登录有访问权限的 GitHub 账号。在发布页的 **Assets** 下，选择 `StardewAnimal-Win-v1.4.0.zip` 即可。GitHub 自动生成的 **Source code** 压缩包用于查看源码。
+
 ## 开始使用
 
-**第一次打开是英文。** 右键点动物，选最右侧的 **Options → Language → 简体中文**。菜单、托盘和提示会立即切换，重启后保留选择。已有存档沿用原语言，缺少语言字段的旧存档沿用中文。
-
-| 手里的文件 | 怎样启动 |
-| --- | --- |
-| [下载 Windows 便携包](https://github.com/ShaobinAi/StardewAnimalPet/raw/refs/heads/main/dist/StardewAnimal-Win-v1.4.0.zip) | 将便携包完整解压到有写入权限的文件夹，双击 `StardewAnimal.exe`。同目录的 `NOTICE.txt` 是中英文版权声明。 |
-| [下载 v1.4.0 源码包](https://github.com/ShaobinAi/StardewAnimalPet/raw/refs/heads/main/dist/StardewAnimal-Win-v1.4.0-source.zip) | 解压后进入包含 `build.ps1` 的目录，按[构建与测试](#构建与测试)里的步骤生成程序。 |
-
-两份 ZIP 和各自的 SHA-256 校验文件都在 [dist/](https://github.com/ShaobinAi/StardewAnimalPet/tree/main/dist)。源码包内含完整构建文件和双语说明，省去了 `dist/` 中的压缩包。也可以从 [Windows build](https://github.com/ShaobinAi/StardewAnimalPet/actions/workflows/windows.yml) 的成功运行记录中下载该次构建的便携包。
+将便携包完整解压到有写入权限的文件夹，双击 `StardewAnimal.exe`。程序需要 Windows 和 .NET Framework 4.x，无需安装。同目录的 `NOTICE.txt` 是中英文版权声明。
 
 首次运行时，成年白鸡会出现在主屏幕右下角。每次启动程序都会显示[版权声明](preview/notice.png)，点 **OK** 或「知道了」即可关闭，约 15 秒后也会自动收起。右键点动物可直接进入菜单。
+
+**第一次打开是英文。** 右键点动物，选最右侧的 **Options → Language → 简体中文**。菜单、托盘和提示会立即切换，重启后保留选择。已有存档沿用原语言，缺少语言字段的旧存档沿用中文。
 
 <p align="center">
   <img src="preview/menu4-en.png" width="32%" alt="首次启动的英文 Options 页面，顶部可选简体中文">
@@ -93,6 +94,8 @@
 从较早版本升级时，程序会迁移原有伙伴记录。旧档若选中已移除的紫猫或紫狗，会切换到橘猫或黄狗，使用对应伙伴自己的记录。桌宠存档与游戏存档相互独立。
 
 ## 构建与测试
+
+[下载 v1.4.0 源码包](https://github.com/ShaobinAi/StardewAnimalPet/raw/refs/heads/main/dist/StardewAnimal-Win-v1.4.0-source.zip)。包内有完整构建文件和双语说明，不含 `dist/`。两份 ZIP 和各自的 SHA-256 校验文件都在 [dist/](https://github.com/ShaobinAi/StardewAnimalPet/tree/main/dist)。每次 [Windows build](https://github.com/ShaobinAi/StardewAnimalPet/actions/workflows/windows.yml) 成功后，也可以从该次运行的 **Artifacts** 下载便携包。
 
 需要 Windows、PowerShell 和 .NET Framework 4.x。先退出同目录下运行的桌宠。在含有 [build.ps1](build.ps1) 的目录中打开 PowerShell，运行以下两行即可编译并启动。
 
