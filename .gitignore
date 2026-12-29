@@ -1,0 +1,34 @@
+# Per-user progress, backup and temporary saves
+/save/
+pet.json
+pet.json.bak
+pet.json.tmp
+*.lnk
+
+# Build products and test profiles
+/dist/
+/tests/tmp/
+*.exe
+*.zip
+*.zip.sha256
+*.pdb
+*.log
+bin/
+obj/
+
+# Local workspace and editor files
+/.work/
+/.gdignore
+.vs/
+.vscode/
+.idea/
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+.DS_Store
