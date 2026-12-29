@@ -23,7 +23,8 @@ namespace StardewAnimal
             using(var bmp=new Bitmap(Board.W,Board.H))
             using(var g=Graphics.FromImage(bmp))
             {
-                Check(!p.English&&p.Name=="白鸡","Chinese default");
+                b.Hit("lang-zh");
+                Check(!p.English&&p.Name=="白鸡","Chinese header");
                 Check(b.NoticeText=="StardewAnimal 为非官方同人作品，本软件原创代码版权归开发者所有，《星露谷物语》（Stardew Valley）及其相关游戏素材的版权归 ConcernedApe 及相应权利人所有。","approved notice");
                 b.Draw(g,true);
                 Check(b.Buttons.Count==1&&b.At(b.Buttons[0].Center)=="close","notice has only a dismiss action");
@@ -82,8 +83,11 @@ namespace StardewAnimal
         static void LegacyRoster()
         {
             var dir=Path.GetFullPath("tests/tmp/profile-"+Guid.NewGuid().ToString("N"));
+            Check(new Journal(dir).Load().Language=="en","first launch starts in English");
             Directory.CreateDirectory(dir);
             var file=Path.Combine(dir,"pet.json");
+            File.WriteAllText(file+".bak","{\"Language\":\"zh\"}");
+            Check(new Journal(dir).Load().Language=="zh","backup alone preserves Chinese");
             var old=Enumerable.Range(0,29).Select(i=>new Diary{Nick="Pet"+i,Bond=40+i,Count=10*i}).ToArray();
             var json=new JavaScriptSerializer();
             for(int i=0;i<29;i++)

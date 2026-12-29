@@ -40,6 +40,11 @@ namespace StardewAnimal
                 Exception issue=null;
                 var p=app.Pet;
                 var pet=app.PetWindow;
+                Check(p.English&&p.Name=="White Chicken"&&p.DesktopText=="Click to pet, right-click for menu",
+                      "English name and hint on first launch");
+                Check(app.Menu.AccessibleName=="Copyright Notice"&&app.Menu.AccessibleDescription.Contains("unofficial fan project"),
+                      "English notice on first launch");
+                Check(app.Tray.ContextMenuStrip.Items["open"].Text=="Open Menu","English tray on first launch");
                 Check(app.Menu.ShowingNotice&&app.Menu.AccessibleDescription==app.Panel.NoticeText,"notice opens on launch");
                 Check(p.Work.Contains(app.Menu.Bounds),"startup notice inside work area");
                 MenuClick(app,"close");
@@ -96,6 +101,8 @@ namespace StardewAnimal
                                 MenuClick(app,"startup");
                                 Check(app.Panel.Startup==StartupState.On&&File.Exists(Path.Combine(startup,"StardewAnimal.lnk")),
                                       "enable startup from options");
+                                MenuClick(app,"lang-zh");
+                                Check(!p.English&&app.Menu.Visible&&app.Panel.Page==4,"switch to Chinese in place");
                                 MenuClick(app,"lang-en");
                                 Check(p.English&&app.Menu.Visible&&app.Panel.Page==4,"switch to English in place");
                                 Check(app.Tray.Text.Contains("White Chicken")&&
@@ -103,7 +110,6 @@ namespace StardewAnimal
                                 MenuClick(app,"lang-zh");
                                 Check(app.Tray.Text.Contains("白鸡")&&
                                       app.Tray.ContextMenuStrip.Items["open"].Text=="打开菜单","Chinese tray");
-                                MenuClick(app,"lang-en");
                                 MenuClick(app,"speed100");Check(p.S.SpeedPercent==100,"normal speed button");
                                 MenuClick(app,"speed50");Check(p.S.SpeedPercent==50,"half speed button");
                                 MenuClick(app,"tab1");MenuClick(app,"animal5");MenuClick(app,"tab0");MenuClick(app,"trick");
@@ -149,18 +155,19 @@ namespace StardewAnimal
                 if(issue!=null)throw issue;
             }
             var got=new Journal(dir).Load();
-            Check(got.Language=="en","language persisted after closing app");
+            Check(got.Language=="zh","Chinese selection persisted after closing app");
             Check(got.Pet==8&&got.Items[11]==1&&got.Zoom==3&&got.SpeedPercent==50,"saved on exit");
             using(var again=new PetApp(dir,null,false,startup))
             {
-                Check(again.Menu.ShowingNotice&&again.Menu.AccessibleName=="Copyright Notice"&&
-                      again.Menu.AccessibleDescription.Contains("unofficial fan project"),"saved English on next launch");
+                Check(again.Menu.ShowingNotice&&again.Menu.AccessibleName=="版权声明"&&
+                      again.Menu.AccessibleDescription.Contains("非官方同人作品"),"saved Chinese on next launch");
                 Check(Windows.GetForegroundWindow()!=again.Menu.Handle,"startup notice does not take focus");
                 var at=new Point((int)again.Pet.X,(int)again.Pet.Y-8*again.Pet.Z);
                 Mouse(again.PetWindow,0x204,at,2);Mouse(again.PetWindow,0x205,at,0);
                 Check(again.Menu.Visible&&!again.Menu.ShowingNotice&&again.Panel.Buttons.Count>10,
                       "right-click replaces notice with normal menu");
                 MenuClick(again,"tab4");
+                MenuClick(again,"lang-en");
                 Check(again.Panel.Startup==StartupState.On,"startup survives relaunch and language change");
                 MenuClick(again,"startup");
                 Check(again.Panel.Startup==StartupState.Off&&!File.Exists(Path.Combine(startup,"StardewAnimal.lnk")),
